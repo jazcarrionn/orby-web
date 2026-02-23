@@ -1,4 +1,38 @@
 /* ==== RESET / BASE ==== */
+html,
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* util accesible (h2 invisible, etc.) */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+
+
+
+
+
+
+
 
 *,
 *::before,
@@ -292,6 +326,7 @@ a:focus-visible {
   opacity: 0;
   transition: opacity 0.22s ease;
   z-index: 40;
+  overflow: hidden;
 }
 
 .mobile-drawer-overlay.is-open {
@@ -704,40 +739,23 @@ a:focus-visible {
 .oneplace-cta {
   margin-top: 32px;
 }
-
 .oneplace-banner {
   margin-top: 48px;
   display: flex;
   justify-content: center;
-}
-
-.oneplace-banner img {
-  width: 130%;
-  display: block;
-  border-radius: 32px;
-  margin-top: 30px;
-  margin-left: -120px;
-}
-
-.oneplace-banner {
-  padding: 0;
-  background: transparent;
-  border-radius: 0;        /* por si le habíamos puesto */
-  box-shadow: none; 
-  
-}
-
-/* forzamos el centrado del contenido */
-.oneplace-banner picture,
-.oneplace-banner-img {
-  display: block;
-  margin: 0 auto;          /* centra horizontalmente */
   width: 100%;
 }
 
+.oneplace-banner picture {
+  width: 100%;
+  max-width: 900px; /* acompaña tu oneplace-inner */
+}
+
 .oneplace-banner-img {
-  border-radius: 0;        /* evita que se vea un borde blanco curvo */
-  box-shadow: none;        /* si no querés halo claro */
+  width: 100%;
+  height: auto;
+  border-radius: 32px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
 }
 
 
@@ -762,6 +780,10 @@ a:focus-visible {
   display: flex;
   justify-content: center;
   padding: 72px 0 80px;
+}
+
+button.faq-header{
+  margin-bottom: 0;
 }
 
 .faq-inner {
@@ -926,6 +948,23 @@ a:focus-visible {
   margin-left: auto;
   margin-right: auto;
 }
+
+.faq-section strong{
+  font-weight: 600;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* ==== FOOTER ==== */
 .site-footer {
@@ -1434,7 +1473,7 @@ a:focus-visible {
 @media (max-width: 768px) {
   .header {
     padding: 0 20px;
-    margin-left: -1%;
+    margin-left: 0;
   }
 
   .burger {
@@ -1509,19 +1548,18 @@ a:focus-visible {
     font-size: 36px;
   }
 
-  .oneplace-banner {
-    margin-top: 32px;
-  }
+.oneplace-banner {
+  margin-top: 32px;
+}
 
-  .oneplace-banner picture {
-    max-width: 80%;
-    margin-right: -40px;
-  }
+.oneplace-banner picture {
+  max-width: 100%;
+}
 
-  .oneplace-banner-img {
-    width: 110%;
-    margin-left: -45px;
-  }
+.oneplace-banner-img {
+  border-radius: 24px;
+}
+
 
   .faq-inner {
     flex-direction: column;
@@ -2001,4 +2039,657 @@ a:focus-visible {
   html {
     scroll-behavior: auto;
   }
+}
+
+
+
+/* =========================
+   TABLET TUNE (900px → 769px)
+   Arregla el "bache" ~840px
+========================= */
+@media (max-width: 900px) {
+
+  /* HERO: baja tamaño para tablet */
+  .hero {
+    padding: 84px 0 64px; /* un poco menos que desktop */
+  }
+
+  .hero-inner {
+    padding: 0 24px; /* antes 32px */
+  }
+
+  .hero-title {
+    font-size: 72px; /* antes 96px */
+    line-height: 1.05;
+  }
+
+  /* Iconos del hero: que no se vayan para afuera */
+  .hero-icon-left,
+  .hero-icon-right {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero-icon-left {
+    left: -10px; /* antes -25px */
+    top: 48px;   /* antes 60px */
+  }
+
+  .hero-icon-right {
+    right: -12px; /* antes -34px */
+    top: 165px;   /* antes 220px */
+  }
+
+  /* CARDS: para tablet conviene 1 columna, evita que quede apretado */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
+  }
+
+  /* FAQ: ya lo pasás a 1 columna en 900, pero el padding queda mejor */
+  .faq-inner {
+    padding: 0 24px;
+  }
+
+  /* OnePlace: reduce padding lateral igual que el resto */
+  .oneplace-inner {
+    padding: 0 24px;
+  }
+}
+
+/* Ajuste fino extra por si tu "bache" es exactamente 840–820 */
+@media (max-width: 860px) {
+  .hero-title {
+    font-size: 66px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    max-width: 560px;
+  }
+}
+
+
+/* =========================================
+   TABLET (900px -> 769px) - Fix layout hero
+   para casos tipo 837x695
+========================================= */
+@media (max-width: 900px) and (min-width: 769px) {
+  /* Header un poco más compacto (reduce "aire" arriba) */
+  .site-header {
+    padding-top: 10px; /* antes 16px */
+  }
+
+  /* HERO: menos aire arriba y título más proporcional */
+  .hero {
+    padding: 64px 0 56px; /* antes 96px 0 72px */
+  }
+
+  .hero-inner {
+    padding: 0 24px; /* antes 32px */
+  }
+
+  .hero-title {
+    font-size: 72px;  /* antes 96px */
+    line-height: 1.05;
+  }
+
+  /* Subtítulo: sacar ese margen negativo que en tablet se siente raro */
+  .hero-subtitle {
+    margin: 10px 0 26px;  /* antes -18px 0 30px */
+    font-size: 18px;      /* antes 19px */
+    max-width: 560px;
+  }
+
+  /* CTA más cerca (para que no quede "colgado" abajo) */
+  .hero-cta {
+    margin-top: 18px; /* antes 24px */
+  }
+
+  /* Íconos: que acompañen al título en tablet */
+  .hero-icon-left,
+  .hero-icon-right {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero-icon-left {
+    left: -10px;  /* antes -25px */
+    top: 44px;    /* antes 60px */
+  }
+
+  .hero-icon-right {
+    right: -14px; /* antes -34px */
+    top: 155px;   /* antes 220px */
+  }
+}
+
+/* Extra: si además el ALTO es chico (como 695px), achicá un toque más */
+@media (max-width: 900px) and (min-width: 769px) and (max-height: 720px) {
+  .hero {
+    padding: 54px 0 48px;
+  }
+
+  .hero-title {
+    font-size: 66px;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    margin: 8px 0 22px;
+  }
+}
+
+
+/* ===== FAQ centrado real en <=768px (incluye 720px) ===== */
+@media (max-width: 768px) {
+  /* Tu FAQ ya es grid, así que lo centramos y evitamos offsets raros */
+  .faq-inner {
+    grid-template-columns: 1fr;   /* asegura 1 columna */
+    justify-items: center;        /* centra los bloques dentro del grid */
+    padding: 0 20px;              /* consistente con el resto */
+    gap: 28px;                    /* un poco menos que desktop */
+  }
+
+  /* Sacamos el “empujón” hacia arriba que rompe el centrado */
+  .faq-left {
+    margin-top: 0;                /* antes -50px */
+    margin-bottom: 0;
+    max-width: 520px;             /* un pelín más ancho para 720 */
+    align-items: center;
+    text-align: center;
+  }
+
+  /* El pill y el texto quedan centrados natural */
+  .faq-pill {
+    margin: 0 auto;
+  }
+
+  .faq-text {
+    max-width: 420px;
+  }
+
+  .faq-right {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+
+/* =========================================================
+   BREAKPOINT CLAVE: 840px
+   Desde 840 hacia abajo, pasamos a layout "mobile/tablet"
+   para evitar la zona gris donde todo queda apretado.
+========================================================= */
+@media (max-width: 840px) {
+  /* ===== HEADER ===== */
+  .header {
+    padding: 0 20px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .header-nav,
+  .header-cta {
+    display: none;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 84px 24px 56px; /* menos aire */
+  }
+
+  .hero-inner {
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .hero-title-wrapper {
+    margin: 0 auto 20px;
+    padding-top: 26px;
+  }
+
+  .hero-title {
+    font-size: 60px; /* clave: deja de “romper” */
+    line-height: 1.08;
+  }
+
+  .hero-icon-left,
+  .hero-icon-right {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-icon-left {
+    left: 4px;
+    top: -6px;
+  }
+
+  .hero-icon-right {
+    right: -20px;
+    top: 92px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    margin: 0 auto 28px;
+    max-width: 520px;
+  }
+
+  .hero-cta .btn-primary {
+    font-size: 14px;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+
+  /* ===== CARDS ===== */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  /* ===== ONEPLACE ===== */
+  .oneplace-inner {
+    padding: 0 20px;
+  }
+
+  .oneplace-title {
+    font-size: 36px;
+  }
+
+  .oneplace-banner {
+    margin-top: 32px;
+  }
+
+  .oneplace-banner-img {
+    border-radius: 24px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-inner {
+    grid-template-columns: 1fr;  /* 1 columna */
+    justify-items: center;       /* centrado real */
+    padding: 0 20px;
+    gap: 28px;
+  }
+
+  .faq-left {
+    width: 100%;
+    max-width: 520px;
+    align-items: center;
+    text-align: center;
+    margin-top: 0;              /* clave: NO empujes hacia arriba */
+    margin-bottom: 0;
+  }
+
+  .faq-title,
+  .faq-text {
+    text-align: center;
+  }
+
+  .faq-text {
+    max-width: 420px;
+    margin: 12px auto 0;
+  }
+
+  .faq-right {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    padding: 56px 0 28px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-right {
+    justify-content: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px 0;
+    gap: 12px;
+  }
+
+  .footer-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Ajuste extra por si justo en 840-720 lo sentís aún grande */
+@media (max-width: 720px) {
+  .hero-title {
+    font-size: 54px;
+  }
+}
+
+
+/* =========================================================
+   BREAKPOINT PRINCIPAL: 900px
+   Desde 900 hacia abajo, pasamos a layout centrado / 1 columna
+   (tablet + mobile), evitando la “zona gris” 900-769.
+========================================================= */
+@media (max-width: 900px) {
+  /* ===== HEADER ===== */
+  .header {
+    padding: 0 20px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .header-nav,
+  .header-cta {
+    display: none;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 84px 24px 56px;
+  }
+
+  .hero-inner {
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .hero-title-wrapper {
+    margin: 0 auto 20px;
+    padding-top: 26px;
+  }
+
+  .hero-title {
+    font-size: 60px;
+    line-height: 1.08;
+  }
+
+  .hero-icon-left,
+  .hero-icon-right {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-icon-left {
+    left: 4px;
+    top: -6px;
+  }
+
+  .hero-icon-right {
+    right: -20px;
+    top: 92px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    margin: 0 auto 28px;
+    max-width: 520px;
+  }
+
+  .hero-cta .btn-primary {
+    font-size: 14px;
+    width: 100%;
+    max-width: 340px;
+    justify-content: center;
+  }
+
+  /* ===== CARDS ===== */
+  .cards-grid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  /* ===== ONEPLACE ===== */
+  .oneplace-inner {
+    padding: 0 20px;
+  }
+
+  .oneplace-title {
+    font-size: 36px;
+  }
+
+  .oneplace-banner {
+    margin-top: 32px;
+  }
+
+  .oneplace-banner-img {
+    border-radius: 24px;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0 20px;
+    gap: 28px;
+  }
+
+  .faq-left {
+    width: 100%;
+    max-width: 520px;
+    align-items: center;
+    text-align: center;
+    margin-top: 0; /* clave */
+    margin-bottom: 0;
+  }
+
+  .faq-title,
+  .faq-text {
+    text-align: center;
+  }
+
+  .faq-text {
+    max-width: 420px;
+    margin: 12px auto 0;
+  }
+
+  .faq-right {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    padding: 56px 0 28px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-right {
+    justify-content: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 20px 0;
+    gap: 12px;
+  }
+
+  .footer-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Ajuste extra de tipografía para pantallas chicas */
+@media (max-width: 720px) {
+  .hero-title {
+    font-size: 54px;
+  }
+}
+
+/* =========================
+   FOOTER TABLET: <= 940px
+   Ordena columnas y bottom
+========================= */
+@media (max-width: 940px) {
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px;
+    padding: 0 24px;
+  }
+
+  .footer-left {
+    max-width: 620px; /* un poco más ancho en tablet */
+  }
+
+  /* Form: que no quede gigante y raro */
+  .footer-input-wrapper {
+    max-width: 560px;
+    width: 100%;
+  }
+
+  /* Columnas: grid prolijo */
+  .footer-right {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    row-gap: 26px;
+  }
+
+  .footer-column {
+    min-width: 0;
+  }
+
+  /* Bottom: apilado prolijo */
+  .footer-bottom {
+    padding: 16px 24px 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footer-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Si baja más (tipo 560-600), que las columnas sean 1 por fila */
+@media (max-width: 560px) {
+  .footer-right {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .footer-bottom-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+.oneplace-inner { max-width: 1400px; }
+.oneplace-banner picture { max-width: 900px; }
+
+
+/* ===== OnePlace: CTA centrado + banner sin "card" blanco ===== */
+.oneplace-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.oneplace-cta {
+  margin-top: 0; /* lo controla el wrap */
+}
+
+/* más aire entre botón y banner */
+.oneplace-banner {
+  margin-top: 64px; /* antes 48px / 32px en mobile */
+  background: transparent;
+}
+
+/* sacar “fondo blanco/halo” y dejarlo limpio */
+.oneplace-banner picture {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.oneplace-banner-img {
+  background: transparent;
+  box-shadow: none;       /* ✅ fuera shadow */
+  border-radius: 0;       /* ✅ fuera marco curvo */
+  display: block;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .oneplace-banner {
+    margin-top: 44px;
+  }
+}
+
+/* ===== Fix CTA "Descargar" dentro del drawer (ahora es <a>) ===== */
+.mobile-cta {
+  display: flex;              /* centra el texto vertical/horizontal */
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;      /* saca underline */
+  line-height: 1;             /* evita desalineaciones por baseline */
+  text-align: center;
+
+  width: 100%;
+  box-sizing: border-box;     /* por si algún navegador lo interpreta raro */
+}
+
+/* Por si algún estilo global mete underline en hover */
+.mobile-cta:hover,
+.mobile-cta:focus,
+.mobile-cta:active,
+.mobile-cta:visited {
+  text-decoration: none;
+}
+
+/* Quitar subrayado del CTA del modal (y de cualquier .btn-primary si es <a>) */
+.btn-primary {
+  text-decoration: none;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary:visited {
+  text-decoration: none;
+}
+
+/* Quitar subrayado del CTA del header (es <a>) */
+.header-cta {
+  text-decoration: none;
+}
+
+.header-cta:hover,
+.header-cta:focus,
+.header-cta:active,
+.header-cta:visited {
+  text-decoration: none;
 }

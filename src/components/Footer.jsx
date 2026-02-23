@@ -7,12 +7,16 @@ const Footer = ({ onOpenModal }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // acá podrías validar el email o guardarlo
     if (onOpenModal) {
-      onOpenModal();       // abre el modal
+      onOpenModal(); // abre el modal
     }
 
     e.target.reset();
+  };
+
+  const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -24,6 +28,7 @@ const Footer = ({ onOpenModal }) => {
             <br />
             resolver más fácil
           </h2>
+
           <p className="footer-text">
             Dejanos tu correo y te mandamos el link para descargar la app.
             Sumate y descubrí una nueva forma de resolver lo cotidiano.
@@ -33,10 +38,12 @@ const Footer = ({ onOpenModal }) => {
             <div className="footer-input-wrapper">
               <input
                 id="registro-email"
+                name="email"
                 type="email"
                 required
                 placeholder="Ingresá tu email"
                 className="footer-input"
+                aria-label="Ingresá tu email para recibir el link de descarga"
               />
               <button type="submit" className="footer-submit">
                 Enviar
@@ -48,71 +55,78 @@ const Footer = ({ onOpenModal }) => {
         {/* columnas derecha */}
         <div className="footer-right">
           <div className="footer-column">
-            <h4 className="footer-column-title">Secciones</h4>
+            <h3 className="footer-column-title">Secciones</h3>
+
             <button
               className="footer-link"
               type="button"
-              onClick={() =>
-                document
-                  .getElementById("inicio")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => scrollToId("inicio")}
             >
               Inicio
             </button>
+
             <button
               className="footer-link"
               type="button"
-              onClick={() =>
-                document
-                  .getElementById("sobre-app")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => scrollToId("sobre-app")}
             >
               Sobre la app
             </button>
+
             <button
               className="footer-link"
               type="button"
-              onClick={() =>
-                document
-                  .getElementById("faq")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => scrollToId("preguntas")}
             >
               Preguntas
             </button>
           </div>
 
           <div className="footer-column">
-            <h4 className="footer-column-title">Ayuda</h4>
+            <h3 className="footer-column-title">Ayuda</h3>
+
             <button
               className="footer-link"
               type="button"
-              onClick={() =>
-                document
-                  .getElementById("faq")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
+              onClick={() => scrollToId("preguntas")}
             >
               Preguntas frecuentes
             </button>
-            <span className="footer-link">Cómo funciona</span>
-            <span className="footer-link">Soporte</span>
+
+            <button
+              className="footer-link"
+              type="button"
+              onClick={() => scrollToId("como-funciona")}
+            >
+              Cómo funciona
+            </button>
+
+            {/* ✅ antes era <span>, ahora es interactivo */}
+            <button className="footer-link" type="button">
+              Soporte
+            </button>
           </div>
 
           <div className="footer-column">
-            <h4 className="footer-column-title">Acerca de</h4>
-            <span className="footer-link">Opiniones</span>
-            <span className="footer-link">Blog</span>
-            <span className="footer-link">Novedades</span>
+            <h3 className="footer-column-title">Acerca de</h3>
+
+            {/* ✅ antes eran <span>, ahora son interactivos */}
+            <button className="footer-link" type="button">
+              Opiniones
+            </button>
+            <button className="footer-link" type="button">
+              Blog
+            </button>
+            <button className="footer-link" type="button">
+              Novedades
+            </button>
           </div>
         </div>
       </div>
 
       <div className="footer-bottom">
         <span className="footer-copy">
-          © 2025 Orby. Todos los derechos reservados
+          © 2025 orby. Todos los derechos reservados
         </span>
 
         <div className="footer-bottom-right">

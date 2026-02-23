@@ -9,7 +9,7 @@ const faqs = [
   {
     question: "¿Está disponible en todo el país?",
     answer:
-      "Por ahora Orby funciona en Vicente López, con foco en conectar vecinos de la zona. La idea es ir sumando nuevas áreas de manera gradual a medida que la comunidad crezca.",
+      "Por ahora orby funciona en Vicente López, con foco en conectar vecinos de la zona. La idea es ir sumando nuevas áreas de manera gradual a medida que la comunidad crezca.",
   },
   {
     question: "¿Cómo cancelo o modifico una solicitud?",
@@ -71,7 +71,7 @@ const FaqSection = () => {
 
           <p className="faq-text">
             Acá respondemos las dudas más comunes sobre cómo usar{" "}
-            <strong>Orby</strong>, tanto si querés contratar un servicio como si
+            <strong>orby</strong>, tanto si querés contratar un servicio como si
             ofrecés lo que hacés.
           </p>
         </div>
@@ -91,7 +91,7 @@ const FaqSection = () => {
                   className="faq-header"
                   onClick={() => handleToggle(index)}
                 >
-                  <div className="faq-question">{item.question}</div>
+                <h3 className="faq-question">{item.question}</h3>
                   <div className="faq-icon-circle">
                     <ArrowIcon open={isOpen} />
                   </div>

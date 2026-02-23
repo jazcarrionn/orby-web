@@ -55,15 +55,14 @@ const FlipCards = () => {
   const [providerFlipped, setProviderFlipped] = useState(false);
 
   return (
-    <section className="cards-section fade-section fade-delay-1">
+    <section className="cards-section fade-section fade-delay-1" id="como-funciona">
+      {/* ✅ h2 para jerarquía semántica (sin tocar diseño) */}
+      <h2 className="sr-only">Cómo funciona orby</h2>
+
       <div className="cards-grid">
         {/* TARJETA USUARIO */}
         <div className="flip-card">
-          <div
-            className={
-              "flip-card-inner " + (userFlipped ? "is-flipped" : "")
-            }
-          >
+          <div className={"flip-card-inner " + (userFlipped ? "is-flipped" : "")}>
             {/* Frente */}
             <div className="flip-face card-front">
               <div>
@@ -83,6 +82,7 @@ const FlipCards = () => {
                   type="button"
                   className="card-circle-btn"
                   onClick={() => setUserFlipped(true)}
+                  aria-label="Ver más sobre cómo funciona para usuarios"
                 >
                   <ArrowRightIcon />
                 </button>
@@ -123,6 +123,7 @@ const FlipCards = () => {
                   type="button"
                   className="card-circle-btn"
                   onClick={() => setUserFlipped(false)}
+                  aria-label="Volver a la vista principal de la tarjeta de usuario"
                 >
                   <ArrowLeftIcon />
                 </button>
@@ -134,9 +135,7 @@ const FlipCards = () => {
         {/* TARJETA PRESTADOR */}
         <div className="flip-card">
           <div
-            className={
-              "flip-card-inner " + (providerFlipped ? "is-flipped" : "")
-            }
+            className={"flip-card-inner " + (providerFlipped ? "is-flipped" : "")}
           >
             {/* Frente */}
             <div className="flip-face card-front">
@@ -156,6 +155,7 @@ const FlipCards = () => {
                   type="button"
                   className="card-circle-btn"
                   onClick={() => setProviderFlipped(true)}
+                  aria-label="Ver más sobre cómo funciona para prestadores"
                 >
                   <ArrowRightIcon />
                 </button>
@@ -196,6 +196,7 @@ const FlipCards = () => {
                   type="button"
                   className="card-circle-btn"
                   onClick={() => setProviderFlipped(false)}
+                  aria-label="Volver a la vista principal de la tarjeta de prestador"
                 >
                   <ArrowLeftIcon />
                 </button>

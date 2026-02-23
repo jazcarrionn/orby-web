@@ -30,14 +30,16 @@ const Header = () => {
         <div className="header">
           {/* Logo */}
           <button
+            type="button"
             className="header-logo"
             onClick={(e) => handleNavClick(e, "inicio")}
+            aria-label="Ir al inicio"
           >
-            <img src={logo} alt="Orby" />
+            <img src={logo} alt="orby" />
           </button>
 
           {/* NAV DESKTOP */}
-          <nav className="header-nav">
+          <nav className="header-nav" aria-label="Navegación principal">
             <a
               href="#inicio"
               className="nav-link"
@@ -62,18 +64,23 @@ const Header = () => {
           </nav>
 
           {/* CTA DESKTOP */}
-          <button
+          <a
             className="header-cta"
-            onClick={(e) => handleNavClick(e, "footer-contact")}
+            href="https://orbyapp.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir orby en una nueva pestaña"
           >
             Descargar
-          </button>
+          </a>
 
           {/* BURGER MOBILE */}
           <button
+            type="button"
             className={`burger ${menuOpen ? "burger--open" : ""}`}
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuOpen}
           >
             <span />
             <span />
@@ -86,18 +93,15 @@ const Header = () => {
         className={`mobile-drawer-overlay ${menuOpen ? "is-open" : ""}`}
         onClick={() => setMenuOpen(false)}
       >
-        <div
-          className="mobile-drawer"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <nav className="mobile-drawer-links">
+        <div className="mobile-drawer" onClick={(e) => e.stopPropagation()}>
+          <nav className="mobile-drawer-links" aria-label="Menú móvil">
             {/* Inicio */}
             <button
+              type="button"
               className="mobile-link"
               onClick={(e) => handleNavClick(e, "inicio")}
             >
               <span className="mobile-link-icon">
-                {/* casita */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -118,11 +122,11 @@ const Header = () => {
 
             {/* Sobre la app */}
             <button
+              type="button"
               className="mobile-link"
               onClick={(e) => handleNavClick(e, "sobre-app")}
             >
               <span className="mobile-link-icon">
-                {/* info */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -144,11 +148,11 @@ const Header = () => {
 
             {/* Preguntas frecuentes */}
             <button
+              type="button"
               className="mobile-link"
               onClick={(e) => handleNavClick(e, "preguntas")}
             >
               <span className="mobile-link-icon">
-                {/* signo pregunta */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -169,12 +173,15 @@ const Header = () => {
             </button>
           </nav>
 
-          <button
+          <a
             className="mobile-cta"
-            onClick={(e) => handleNavClick(e, "footer-form")}
+            href="https://orbyapp.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir orby en una nueva pestaña"
           >
             Descargar
-          </button>
+          </a>
         </div>
       </div>
     </header>
